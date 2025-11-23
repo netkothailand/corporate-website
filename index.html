@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B.GRIMM Pharma | Empowering Global Health</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for Data Visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Sarabun (for Thai) and Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Sarabun', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fff5f0',  // Light orange tint
+                            100: '#ffebd9',
+                            500: '#ff6727', // B.GRIMM Orange
+                            600: '#e65217', // Darker interaction state
+                            900: '#1a1a1a'  // High contrast dark
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .chart-container { position: relative; height: 350px; width: 100%; }
+        .fade-in-up { animation: fadeInUp 0.8s ease-out forwards; opacity: 0; transform: translateY(20px); }
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+        
+        /* Language Switching Utility Classes */
+        .lang-th { display: none; font-family: 'Sarabun', sans-serif; }
+        .lang-en { display: block; font-family: 'Inter', sans-serif; }
+        
+        body.thai-active .lang-th { display: block; }
+        body.thai-active .lang-en { display: none; }
+    </style>
+
+    <!-- Application Structure Plan:
+         - Header: Logo, Mega Menu (covering 11 pages), Language Toggle.
+         - Hero: Medical/Pharma aesthetic, clean white/orange.
+         - About: "Compassion" & Management Team.
+         - Business Units (Grid): Manufacturing, R&D, Healthcare Solutions, Offering.
+         - Sustainability: Green/Orange section highlighting ESG.
+         - Stats: Chart showing R&D or Market Reach.
+         - News/Careers: Cards.
+         - Footer: Contact info.
+    -->
+</head>
+<body class="bg-white text-gray-800 antialiased">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm fixed w-full z-50 transition-all duration-300 border-t-4 border-brand-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-24">
+                <!-- Logo -->
+                <div class="flex items-center cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <!-- Simulated B.Grimm Pharma Logo -->
+                    <div class="flex flex-col justify-center">
+                        <span class="text-2xl font-bold tracking-tight text-gray-900 uppercase leading-none">B.Grimm</span>
+                        <span class="text-sm font-semibold text-brand-500 uppercase tracking-widest">Pharma</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-6">
+                    <!-- Group 1: Corporate -->
+                    <div class="relative group py-4">
+                        <button class="flex items-center text-gray-600 hover:text-brand-500 font-medium transition">
+                            <span class="lang-en">About</span><span class="lang-th">เกี่ยวกับเรา</span> 
+                            <i class="fa-solid fa-chevron-down ml-1 text-xs"></i>
+                        </button>
+                        <!-- Dropdown -->
+                        <div class="absolute left-0 mt-0 w-56 bg-white shadow-xl border-t-2 border-brand-500 rounded-b-lg hidden group-hover:block">
+                            <a href="#about" class="block px-4 py-3 text-sm hover:bg-brand-50 text-gray-700">
+                                <span class="lang-en">Our Story</span><span class="lang-th">ประวัติความเป็นมา</span>
+                            </a>
+                            <a href="#management" class="block px-4 py-3 text-sm hover:bg-brand-50 text-gray-700">
+                                <span class="lang-en">Management Team</span><span class="lang-th">คณะผู้บริหาร</span>
+                            </a>
+                            <a href="#sustainability" class="block px-4 py-3 text-sm hover:bg-brand-50 text-gray-700">
+                                <span class="lang-en">Sustainability</span><span class="lang-th">ความยั่งยืน</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Group 2: Business -->
+                    <div class="relative group py-4">
+                        <button class="flex items-center text-gray-600 hover:text-brand-500 font-medium transition">
+                            <span class="lang-en">Business</span><span class="lang-th">ธุรกิจของเรา</span> 
+                            <i class="fa-solid fa-chevron-down ml-1 text-xs"></i>
+                        </button>
+                        <div class="absolute left-0 mt-0 w-64 bg-white shadow-xl border-t-2 border-brand-500 rounded-b-lg hidden group-hover:block">
+                            <a href="#solutions" class="block px-4 py-3 text-sm hover:bg-brand-50 text-gray-700">
+                                <span class="lang-en">Healthcare Solutions</span><span class="lang-th">โซลูชั่นทางการแพทย์</span>
+                            </a>
+                            <a href="#manufacturing" class="block px-4 py-3 text-sm hover:bg-brand-50 text-gray-700">
+                                <span class="lang-en">Manufacturing</span><span class="lang-th">การผลิต</span>
+                            </a>
+                            <a href="#rnd" class="block px-4 py-3 text-sm hover:bg-brand-50 text-gray-700">
+                                <span class="lang-en">R&D</span><span class="lang-th">วิจัยและพัฒนา</span>
+                            </a>
+                            <a href="#offering" class="block px-4 py-3 text-sm hover:bg-brand-50 text-gray-700">
+                                <span class="lang-en">Offering</span><span class="lang-th">ผลิตภัณฑ์และบริการ</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <a href="#news" class="text-gray-600 hover:text-brand-500 font-medium transition">
+                        <span class="lang-en">News</span><span class="lang-th">ข่าวสาร</span>
+                    </a>
+                    <a href="#careers" class="text-gray-600 hover:text-brand-500 font-medium transition">
+                        <span class="lang-en">Careers</span><span class="lang-th">ร่วมงานกับเรา</span>
+                    </a>
+                    <a href="#contact" class="bg-brand-500 text-white px-5 py-2 rounded-md font-medium hover:bg-brand-600 transition shadow-lg shadow-brand-500/20">
+                        <span class="lang-en">Contact Us</span><span class="lang-th">ติดต่อเรา</span>
+                    </a>
+                    
+                    <!-- Language Switcher -->
+                    <div class="flex items-center border-l pl-4 border-gray-200 space-x-2">
+                        <button onclick="setLanguage('en')" id="btn-en" class="text-sm font-bold text-brand-500">EN</button>
+                        <span class="text-gray-300">|</span>
+                        <button onclick="setLanguage('th')" id="btn-th" class="text-sm font-medium text-gray-400 hover:text-brand-500">TH</button>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="lg:hidden flex items-center">
+                    <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="text-gray-500">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu (Hidden) -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t">
+            <div class="px-4 pt-4 pb-6 space-y-2">
+                 <a href="#" class="block py-2 text-brand-500 font-bold">Home</a>
+                 <a href="#about" class="block py-2 text-gray-600">About Us</a>
+                 <a href="#solutions" class="block py-2 text-gray-600">Healthcare Solutions</a>
+                 <a href="#contact" class="block py-2 text-gray-600">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="lg:w-2/3">
+                <span class="inline-block py-1 px-3 rounded bg-brand-50 border border-brand-100 text-brand-500 text-xs font-bold uppercase tracking-wider mb-6 fade-in-up">
+                    <span class="lang-en">Since 1878 • Doing Business with Compassion</span>
+                    <span class="lang-th">ตั้งแต่ปี พ.ศ. 2421 • การดำเนินธุรกิจด้วยความโอบอ้อมอารี</span>
+                </span>
+                <h1 class="text-5xl md:text-7xl font-bold text-gray-900 tracking-tight mb-6 fade-in-up leading-tight" style="animation-delay: 0.1s;">
+                    <span class="lang-en">Advancing Health,<br>Enhancing <span class="text-brand-500">Life.</span></span>
+                    <span class="lang-th">ยกระดับสุขภาพ<br>เพื่อคุณภาพชีวิตที่ <span class="text-brand-500">ยั่งยืน</span></span>
+                </h1>
+                <p class="mt-4 max-w-xl text-xl text-gray-500 mb-10 fade-in-up font-light" style="animation-delay: 0.2s;">
+                    <span class="lang-en">B.Grimm Pharma is committed to providing access to high-quality pharmaceutical products and innovative healthcare solutions for society.</span>
+                    <span class="lang-th">บี.กริม ฟาร์มา มุ่งมั่นที่จะนำเสนอผลิตภัณฑ์ยาคุณภาพสูงและนวัตกรรมทางการแพทย์เพื่อสังคมไทยและระดับโลก</span>
+                </p>
+                <div class="flex gap-4 fade-in-up" style="animation-delay: 0.3s;">
+                    <a href="#offering" class="bg-brand-500 text-white px-8 py-4 rounded-md font-bold hover:bg-brand-600 transition shadow-xl shadow-brand-500/20">
+                        <span class="lang-en">Our Offering</span><span class="lang-th">ผลิตภัณฑ์ของเรา</span>
+                    </a>
+                    <a href="#about" class="bg-white text-gray-700 border border-gray-200 px-8 py-4 rounded-md font-bold hover:bg-gray-50 transition">
+                        <span class="lang-en">About Us</span><span class="lang-th">เกี่ยวกับเรา</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Decorative Element representing Molecule/Science -->
+        <div class="absolute top-20 right-0 w-1/2 h-full opacity-10 pointer-events-none -z-10">
+             <i class="fa-solid fa-dna text-[400px] text-brand-100 absolute -right-20 top-20 animate-pulse"></i>
+        </div>
+    </section>
+
+    <!-- About & Management Section -->
+    <section id="about" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <!-- Text Content -->
+                <div>
+                    <h2 class="text-sm font-bold text-brand-500 uppercase mb-2">
+                        <span class="lang-en">About B.Grimm Pharma</span><span class="lang-th">เกี่ยวกับ บี.กริม ฟาร์มา</span>
+                    </h2>
+                    <h3 class="text-3xl font-bold text-gray-900 mb-6">
+                        <span class="lang-en">A Heritage of Healing and Trust</span>
+                        <span class="lang-th">มรดกแห่งการรักษาและความเชื่อมั่น</span>
+                    </h3>
+                    <div class="prose text-gray-600 mb-8">
+                        <p class="mb-4">
+                            <span class="lang-en">For over 145 years, B.Grimm has been an integral part of Thailand's infrastructure. Now, B.Grimm Pharma extends this legacy into healthcare, adhering to the highest international standards (PIC/S GMP).</span>
+                            <span class="lang-th">เป็นเวลากว่า 145 ปีที่ บี.กริม เป็นส่วนสำคัญของโครงสร้างพื้นฐานไทย วันนี้ บี.กริม ฟาร์มา สานต่อมรดกนี้สู่วงการแพทย์ ด้วยมาตรฐานการผลิตระดับสากล (PIC/S GMP)</span>
+                        </p>
+                    </div>
+                    
+                    <!-- Stats Grid -->
+                    <div class="grid grid-cols-3 gap-4 border-t border-gray-200 pt-8">
+                        <div>
+                            <div class="text-3xl font-bold text-brand-500">145+</div>
+                            <div class="text-xs text-gray-500 uppercase mt-1">Years Heritage</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-brand-500">4</div>
+                            <div class="text-xs text-gray-500 uppercase mt-1">Core Areas</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-brand-500">Global</div>
+                            <div class="text-xs text-gray-500 uppercase mt-1">Partnerships</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart for Market/R&D Growth -->
+                <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-brand-500">
+                    <div class="flex justify-between items-end mb-6">
+                         <div>
+                            <h4 class="font-bold text-gray-900 text-lg">
+                                <span class="lang-en">Healthcare Reach & Impact</span>
+                                <span class="lang-th">การเติบโตและการเข้าถึงผู้ป่วย</span>
+                            </h4>
+                            <p class="text-sm text-gray-500">Patients Served (Millions)</p>
+                         </div>
+                         <i class="fa-solid fa-chart-area text-brand-100 text-3xl"></i>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="pharmaChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Management Team Teaser -->
+    <section id="management" class="py-16 bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h2 class="text-2xl font-bold text-gray-900 mb-10">
+                <span class="lang-en">Visionary Leadership</span><span class="lang-th">วิสัยทัศน์ผู้นำ</span>
+            </h2>
+            <div class="flex justify-center gap-8 overflow-x-auto pb-4">
+                <!-- Leader 1 -->
+                <div class="w-64 flex-shrink-0">
+                    <div class="h-64 bg-gray-100 rounded-lg mb-4 flex items-center justify-center">
+                        <i class="fa-solid fa-user text-gray-300 text-5xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">Dr. Harald Link</h3>
+                    <p class="text-brand-500 text-sm">Chairman</p>
+                </div>
+                <!-- Leader 2 -->
+                <div class="w-64 flex-shrink-0">
+                    <div class="h-64 bg-gray-100 rounded-lg mb-4 flex items-center justify-center">
+                         <i class="fa-solid fa-user text-gray-300 text-5xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">Management Team</h3>
+                    <p class="text-brand-500 text-sm">Executive Board</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Business Units (Healthcare Solutions, Manufacturing, R&D, Offering) -->
+    <section id="solutions" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">
+                    <span class="lang-en">Our Expertise</span><span class="lang-th">ความเชี่ยวชาญของเรา</span>
+                </h2>
+                <p class="text-gray-500 max-w-2xl mx-auto">
+                    <span class="lang-en">Comprehensive healthcare solutions from research to delivery.</span>
+                    <span class="lang-th">โซลูชั่นทางการแพทย์แบบครบวงจร ตั้งแต่การวิจัยไปจนถึงการส่งมอบผลิตภัณฑ์</span>
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- 1. Healthcare Solutions -->
+                <div class="group bg-gray-50 p-8 rounded-xl hover:bg-brand-500 hover:text-white transition duration-300 cursor-pointer">
+                    <div class="w-14 h-14 bg-white rounded-lg flex items-center justify-center mb-6 shadow-sm">
+                        <i class="fa-solid fa-hand-holding-medical text-brand-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Healthcare Solutions</h3>
+                    <p class="text-sm text-gray-500 group-hover:text-white/90">
+                        <span class="lang-en">Integrated medical devices and holistic care platforms.</span>
+                        <span class="lang-th">อุปกรณ์ทางการแพทย์ครบวงจรและแพลตฟอร์มการดูแลสุขภาพ</span>
+                    </p>
+                </div>
+
+                <!-- 2. Manufacturing -->
+                <div id="manufacturing" class="group bg-gray-50 p-8 rounded-xl hover:bg-brand-500 hover:text-white transition duration-300 cursor-pointer">
+                    <div class="w-14 h-14 bg-white rounded-lg flex items-center justify-center mb-6 shadow-sm">
+                        <i class="fa-solid fa-industry text-brand-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Manufacturing</h3>
+                    <p class="text-sm text-gray-500 group-hover:text-white/90">
+                        <span class="lang-en">State-of-the-art facilities certified by PIC/S GMP standards.</span>
+                        <span class="lang-th">โรงงานผลิตทันสมัยได้รับการรับรองมาตรฐาน PIC/S GMP</span>
+                    </p>
+                </div>
+
+                <!-- 3. R&D -->
+                <div id="rnd" class="group bg-gray-50 p-8 rounded-xl hover:bg-brand-500 hover:text-white transition duration-300 cursor-pointer">
+                    <div class="w-14 h-14 bg-white rounded-lg flex items-center justify-center mb-6 shadow-sm">
+                        <i class="fa-solid fa-flask text-brand-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">R&D</h3>
+                    <p class="text-sm text-gray-500 group-hover:text-white/90">
+                        <span class="lang-en">Innovating new formulations for cardiovascular and metabolic health.</span>
+                        <span class="lang-th">นวัตกรรมสูตรยาใหม่เพื่อสุขภาพหัวใจและระบบเมตาบอลิซึม</span>
+                    </p>
+                </div>
+
+                <!-- 4. Offering -->
+                <div id="offering" class="group bg-gray-50 p-8 rounded-xl hover:bg-brand-500 hover:text-white transition duration-300 cursor-pointer">
+                    <div class="w-14 h-14 bg-white rounded-lg flex items-center justify-center mb-6 shadow-sm">
+                        <i class="fa-solid fa-pills text-brand-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Offering</h3>
+                    <p class="text-sm text-gray-500 group-hover:text-white/90">
+                        <span class="lang-en">A wide portfolio of essential medicines and nutraceuticals.</span>
+                        <span class="lang-th">พอร์ตโฟลิโอยาจำเป็นและผลิตภัณฑ์เสริมอาหารที่หลากหลาย</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sustainability Section -->
+    <section id="sustainability" class="py-20 bg-emerald-50 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2">
+                <div class="inline-block bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-xs font-bold mb-4 uppercase">ESG Commitment</div>
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">
+                    <span class="lang-en">Sustainability at Heart</span>
+                    <span class="lang-th">ความยั่งยืนคือหัวใจ</span>
+                </h2>
+                <p class="text-gray-600 mb-6">
+                    <span class="lang-en">We operate with a philosophy of "Doing Business with Compassion." Our goal is to ensure access to medicine while minimizing our environmental footprint.</span>
+                    <span class="lang-th">เราดำเนินธุรกิจด้วยปรัชญา "การดำเนินธุรกิจด้วยความโอบอ้อมอารี" เป้าหมายของเราคือการสร้างความมั่นคงทางยาควบคู่ไปกับการดูแลสิ่งแวดล้อม</span>
+                </p>
+                <ul class="space-y-3 text-gray-700">
+                    <li class="flex items-center"><i class="fa-solid fa-leaf text-emerald-500 mr-3"></i> Eco-friendly Manufacturing</li>
+                    <li class="flex items-center"><i class="fa-solid fa-users text-emerald-500 mr-3"></i> Community Health Outreach</li>
+                </ul>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <div class="w-full max-w-md bg-white p-2 rounded-2xl shadow-xl transform rotate-2">
+                    <div class="h-64 bg-emerald-200 rounded-xl flex items-center justify-center text-emerald-800">
+                         <i class="fa-solid fa-tree text-6xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News & Careers Grid -->
+    <section id="news" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- News -->
+                <div>
+                    <div class="flex justify-between items-end mb-8">
+                        <h2 class="text-2xl font-bold text-gray-900">Latest News</h2>
+                        <a href="#" class="text-brand-500 text-sm font-bold hover:underline">View All</a>
+                    </div>
+                    <div class="space-y-6">
+                        <article class="flex gap-4 group cursor-pointer">
+                            <div class="w-24 h-24 bg-gray-100 rounded-lg flex-shrink-0 overflow-hidden">
+                                <div class="w-full h-full bg-gray-200 group-hover:bg-brand-100 transition"></div>
+                            </div>
+                            <div>
+                                <span class="text-xs text-gray-400">Oct 15, 2025</span>
+                                <h3 class="font-bold text-gray-800 group-hover:text-brand-500 transition mt-1">B.Grimm Pharma launches new cardiovascular innovations.</h3>
+                            </div>
+                        </article>
+                        <article class="flex gap-4 group cursor-pointer">
+                            <div class="w-24 h-24 bg-gray-100 rounded-lg flex-shrink-0 overflow-hidden">
+                                <div class="w-full h-full bg-gray-200 group-hover:bg-brand-100 transition"></div>
+                            </div>
+                            <div>
+                                <span class="text-xs text-gray-400">Sep 02, 2025</span>
+                                <h3 class="font-bold text-gray-800 group-hover:text-brand-500 transition mt-1">Strategic partnership announced with Global BioTech Inc.</h3>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+                
+                <!-- Careers -->
+                <div id="careers" class="bg-gray-900 text-white rounded-2xl p-8 relative overflow-hidden">
+                    <div class="relative z-10">
+                        <h2 class="text-2xl font-bold mb-4">Join Our Mission</h2>
+                        <p class="text-gray-400 mb-8">Be part of a team dedicated to improving lives through science and compassion.</p>
+                        <a href="#" class="inline-block bg-brand-500 text-white px-6 py-3 rounded-md font-bold hover:bg-brand-600 transition">
+                            <span class="lang-en">Explore Careers</span><span class="lang-th">ดูตำแหน่งงานว่าง</span>
+                        </a>
+                    </div>
+                    <i class="fa-solid fa-microscope text-gray-800 text-9xl absolute -bottom-10 -right-10 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Contact Us) -->
+    <footer id="contact" class="bg-gray-900 text-gray-400 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-2 mb-6 text-white">
+                        <span class="text-2xl font-bold tracking-tight uppercase">B.Grimm</span>
+                        <span class="text-sm font-semibold text-brand-500 uppercase tracking-widest border-l border-gray-600 pl-2">Pharma</span>
+                    </div>
+                    <p class="text-sm leading-relaxed max-w-xs">
+                        5 Krungthepkreetha Road, Huamark, Bangkapi,<br>Bangkok 10240, Thailand
+                    </p>
+                    <div class="flex gap-4 mt-6">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-500 hover:text-white transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-500 hover:text-white transition"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-500 hover:text-white transition"><i class="fa-solid fa-envelope"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase text-sm tracking-wider">Sitemap</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#about" class="hover:text-brand-500 transition">About Us</a></li>
+                        <li><a href="#management" class="hover:text-brand-500 transition">Management Team</a></li>
+                        <li><a href="#sustainability" class="hover:text-brand-500 transition">Sustainability</a></li>
+                        <li><a href="#news" class="hover:text-brand-500 transition">News</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase text-sm tracking-wider">Business</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#solutions" class="hover:text-brand-500 transition">Healthcare Solutions</a></li>
+                        <li><a href="#manufacturing" class="hover:text-brand-500 transition">Manufacturing</a></li>
+                        <li><a href="#rnd" class="hover:text-brand-500 transition">R&D</a></li>
+                        <li><a href="#offering" class="hover:text-brand-500 transition">Offering</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-xs text-gray-600">
+                &copy; 2025 B.Grimm Pharma. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Language Switcher Logic
+        function setLanguage(lang) {
+            const body = document.body;
+            const btnEn = document.getElementById('btn-en');
+            const btnTh = document.getElementById('btn-th');
+
+            if (lang === 'th') {
+                body.classList.add('thai-active');
+                btnTh.classList.add('font-bold', 'text-brand-500');
+                btnTh.classList.remove('text-gray-400');
+                btnEn.classList.remove('font-bold', 'text-brand-500');
+                btnEn.classList.add('text-gray-400');
+            } else {
+                body.classList.remove('thai-active');
+                btnEn.classList.add('font-bold', 'text-brand-500');
+                btnEn.classList.remove('text-gray-400');
+                btnTh.classList.remove('font-bold', 'text-brand-500');
+                btnTh.classList.add('text-gray-400');
+            }
+        }
+
+        // Chart.js Initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            const ctx = document.getElementById('pharmaChart').getContext('2d');
+            
+            // Gradient for Chart
+            const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient.addColorStop(0, 'rgba(255, 103, 39, 0.2)'); // Brand color fade
+            gradient.addColorStop(1, 'rgba(255, 103, 39, 0)');
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['2020', '2021', '2022', '2023', '2024', '2025 (Est)'],
+                    datasets: [{
+                        label: 'Lives Impacted',
+                        data: [1.5, 2.2, 3.8, 5.1, 7.5, 9.2],
+                        borderColor: '#ff6727', // Brand color
+                        backgroundColor: gradient,
+                        borderWidth: 3,
+                        pointBackgroundColor: '#fff',
+                        pointBorderColor: '#ff6727',
+                        pointRadius: 6,
+                        pointHoverRadius: 8,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#1a1a1a',
+                            titleFont: { family: 'Inter' },
+                            bodyFont: { family: 'Inter' },
+                            padding: 12,
+                            callbacks: {
+                                label: (context) => `Impact: ${context.parsed.y}M Lives`
+                            }
+                        }
+                    },
+                    scales: {
+                        y: { 
+                            display: true,
+                            grid: { borderDash: [4, 4], color: '#f3f4f6' },
+                            ticks: { font: { family: 'Inter' } }
+                        },
+                        x: { 
+                            grid: { display: false },
+                            ticks: { font: { family: 'Inter' }, color: '#9ca3af' }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
